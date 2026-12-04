@@ -23,6 +23,7 @@
   --radius:16px;
 }
 *{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
 body{
   margin:0;
   background:var(--bg);
@@ -64,6 +65,7 @@ main{max-width:1240px;margin:-44px auto 48px;padding:0 20px;position:relative;z-
   justify-content:space-between;
   position:relative;
   overflow:hidden;
+  min-width:0;
 }
 .stat:before{
   content:"";
@@ -72,11 +74,11 @@ main{max-width:1240px;margin:-44px auto 48px;padding:0 20px;position:relative;z-
   background:var(--stat-accent,var(--primary));
 }
 .stat .label{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-.stat .value{font-size:24px;font-weight:800;margin-top:8px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat .value{font-size:24px;font-weight:800;margin-top:8px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink);overflow-wrap:anywhere}
 
 /* Section titles */
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
-.section-title-group{display:flex;align-items:center;gap:10px}
+.section-title-group{display:flex;align-items:center;gap:10px;min-width:0}
 .section-accent{width:4px;height:20px;border-radius:99px;background:var(--sec-color,var(--primary));flex-shrink:0}
 .section-head h2{font-size:16.5px;font-weight:800;margin:0;color:var(--ink);letter-spacing:-.01em}
 
@@ -95,6 +97,7 @@ main{max-width:1240px;margin:-44px auto 48px;padding:0 20px;position:relative;z-
   justify-content:space-between;
   transition:transform .2s ease,box-shadow .2s ease;
   border:1px solid rgba(255,255,255,.25);
+  min-width:0;
 }
 .bank-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -8px var(--card-shadow)}
 .bank-card:before{
@@ -121,6 +124,7 @@ main{max-width:1240px;margin:-44px auto 48px;padding:0 20px;position:relative;z-
   background:var(--badge-bg);
   color:var(--card-ink);
   backdrop-filter:blur(4px);
+  flex-shrink:0;
 }
 .bank-meta{font-size:12px;opacity:.85;margin-top:3px;position:relative;z-index:1}
 .bank-spend-box{margin:16px 0 10px;position:relative;z-index:1}
@@ -341,7 +345,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   overflow:hidden;
   margin-bottom:8px;
 }
-.tablewrap{overflow:auto;background:#fff}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff}
 table{border-collapse:collapse;width:100%;min-width:760px}
 thead th{
   font-size:11.5px;
@@ -400,6 +404,7 @@ tr:last-child td{border-bottom:0}
   background:#fff;border-radius:16px;border:1px solid var(--line);
   width:100%;max-width:440px;padding:22px;
   box-shadow:0 20px 35px -10px rgba(15,23,42,.25);
+  max-height:90vh;overflow-y:auto;
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .modal-head h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
@@ -411,12 +416,161 @@ tr:last-child td{border-bottom:0}
   .stats,.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Portrait Mobile Layout Refinement (<= 600px) - Desktop/Web (> 600px) untouched */
 @media(max-width:600px){
-  header{padding:24px 16px 60px}
-  main{padding:0 14px}
-  .stats,.cards,.formgrid{grid-template-columns:1fr}
-  .span2{grid-column:auto}
-  .stat .value{font-size:22px}
+  header{
+    padding:20px 14px 52px;
+  }
+  header:before{
+    display:none;
+  }
+  .header-inner{
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+  }
+  header h1{
+    font-size:21px;
+    line-height:1.25;
+  }
+  header p{
+    font-size:12.5px;
+  }
+  #openSyncBtn{
+    width:100%;
+    text-align:center;
+    padding:10px 14px;
+  }
+  main{
+    margin:-34px auto 36px;
+    padding:0 12px;
+  }
+
+  /* 2x2 KPI Grid on vertical mobile screens so key balances stay compact and aligned */
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .stat{
+    padding:13px 14px;
+    border-radius:14px;
+  }
+  .stat .label{
+    font-size:10px;
+    letter-spacing:.03em;
+    line-height:1.3;
+  }
+  .stat .value{
+    font-size:16.5px;
+    margin-top:5px;
+    letter-spacing:-.02em;
+  }
+
+  .section-head{
+    margin:18px 0 10px;
+    gap:8px;
+  }
+  .section-head h2{
+    font-size:15.5px;
+  }
+
+  /* Single column vertical card stack with clean spacing */
+  .cards{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .bank-card{
+    padding:16px;
+    border-radius:16px;
+  }
+  .bank-card:hover{
+    transform:none;
+  }
+  .bank-spend-box{
+    margin:12px 0 8px;
+  }
+  .bank-amount{
+    font-size:21px;
+  }
+  .due-line{
+    padding:8px 9px;
+    gap:8px;
+  }
+  .due-check-btn{
+    padding:6px 8px;
+    font-size:10.5px;
+  }
+
+  /* Full-width segmented tabs on mobile */
+  .tabs-bar{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    margin:20px 0 14px;
+  }
+  .tab{
+    padding:9px 10px;
+    font-size:12.5px;
+    text-align:center;
+  }
+
+  /* Form & controls stack cleanly */
+  .card{
+    padding:14px;
+    border-radius:14px;
+  }
+  .formgrid{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .span2{
+    grid-column:auto;
+  }
+  .field input,.field select,.field textarea{
+    font-size:16px; /* Prevents iOS Safari auto-zoom on input focus */
+    padding:10px 12px;
+  }
+  .switchrow{
+    margin-top:0;
+    padding:10px 12px;
+  }
+  .actions{
+    flex-direction:column;
+    gap:8px;
+    margin-top:14px;
+    padding-top:12px;
+  }
+  .actions .btn{
+    width:100%;
+  }
+
+  .filterrow{
+    width:100%;
+    gap:8px;
+  }
+  .filterrow label{
+    width:100%;
+  }
+  .filterrow select,.filterrow input{
+    flex:1 1 auto;
+    min-width:0;
+    font-size:14px;
+  }
+
+  /* Compact table cells for horizontal scrolling on narrow screens */
+  .table-card{
+    border-radius:14px;
+  }
+  thead th{
+    padding:10px 11px;
+    font-size:10.5px;
+  }
+  td{
+    padding:10px 11px;
+    font-size:12.5px;
+  }
 }
 </style>
 </head>
@@ -482,6 +636,7 @@ tr:last-child td{border-bottom:0}
           <div class="field"><label>Loại giao dịch</label><select id="type"><option value="purchase">Chi tiêu</option><option value="refund">Hoàn/huỷ giao dịch</option><option value="payment">Thanh toán</option><option value="cashback_payment">Thanh toán bằng tiền hoàn</option><option value="fee">Phí thẻ</option></select></div>
           <div class="field span2"><label>Nội dung giao dịch</label><input id="description" placeholder="Mua hàng siêu thị / Thanh toán dư nợ"></div>
           <div class="field span2"><label>Liên kết giao dịch gốc (nếu là refund)</label><select id="linked"><option value="">Không chọn</option></select></div>
+          <div class="switchrow" id="deductPrevWrap" style="display:none"><label class="switch"><input type="checkbox" id="deductPrevStatement"><span class="slider"></span></label><span class="switch-label">Trừ vào sao kê kỳ trước</span></div>
           <div class="switchrow"><label class="switch"><input type="checkbox" id="eligible" checked><span class="slider"></span></label><span class="switch-label">Đủ điều kiện hoàn tiền</span></div>
           <div class="switchrow"><label class="switch"><input type="checkbox" id="isInstallment"><span class="slider"></span></label><span class="switch-label">Giao dịch trả góp</span></div>
           <div class="field" id="installmentTermWrap" style="display:none"><label>Kỳ hạn trả góp</label><select id="installmentTerm"><option value="3">3 tháng</option><option value="6">6 tháng</option><option value="9">9 tháng</option><option value="12">12 tháng</option></select></div>
@@ -812,12 +967,29 @@ function getDueDateInfo(c, period){
  };
 }
 
+function effectiveRefundPeriod(c, t){
+ const genPeriod = cycleKey(t.date, c.statement);
+ if(!t.deductPrevStatement) return genPeriod;
+ return shiftPeriod(genPeriod, -1);
+}
+
 function getStatementDueAmount(c, period){
- const list = periodTransactions(c, period);
- const purchases = list.filter(t=>t.type==='purchase').reduce((s,t)=>s+Number(t.amount),0);
- const fees = list.filter(t=>t.type==='fee').reduce((s,t)=>s+Number(t.amount),0);
- const refunds = list.filter(t=>t.type==='refund').reduce((s,t)=>s+Number(t.amount),0);
- return Math.max(0, purchases + fees - refunds);
+ if(paidCycles[`${c.id}_${period}`]) return 0;
+ const purchases = tx
+  .filter(t => t.card===c.id && t.type==='purchase' && !t.installment && cycleKey(t.date, c.statement)===period)
+  .reduce((s,t) => s + Number(t.amount), 0);
+ const instDue = tx
+  .filter(t => t.card===c.id && t.type==='purchase' && t.installment)
+  .flatMap(t => installmentEntries(t))
+  .filter(x => cycleKey(x.date, c.statement)===period)
+  .reduce((s,x) => s + Number(x.amount), 0);
+ const fees = tx
+  .filter(t => t.card===c.id && t.type==='fee' && cycleKey(t.date, c.statement)===period)
+  .reduce((s,t) => s + Number(t.amount), 0);
+ const refunds = tx
+  .filter(t => t.card===c.id && t.type==='refund' && effectiveRefundPeriod(c, t)===period)
+  .reduce((s,t) => s + Number(t.amount), 0);
+ return Math.max(0, purchases + instDue + fees - refunds);
 }
 
 window.togglePaidCycle = (cardId, period) => {
@@ -1002,11 +1174,12 @@ function render(){
   const curPeriod=currentPeriod(c);
   const prevPeriod=shiftPeriod(curPeriod,-1);
 
-  const current=periodTransactions(c,curPeriod).filter(t=>t.type==='purchase').reduce((s,t)=>s+Number(t.amount),0)
-   -periodTransactions(c,curPeriod).filter(t=>t.type==='refund').reduce((s,t)=>s+Number(t.amount),0);
+  const curPurchases = periodTransactions(c,curPeriod).filter(t=>t.type==='purchase').reduce((s,t)=>s+Number(t.amount),0);
+  const curRefunds = tx.filter(t=>t.card===c.id && t.type==='refund' && effectiveRefundPeriod(c,t)===curPeriod).reduce((s,t)=>s+Number(t.amount),0);
+  const current = curPurchases - curRefunds;
   const used=limitUsed(c);
   const pct=Math.min(100,used/c.limit*100||0);
-  const isShared=cards.filter(x=>(x.group||x.id)===(c.group||c.id)).length>1;
+  const isShared=cards.filter(x=>(x.group||x.id)===(c.group||x.id)).length>1;
 
   const prevAmt=getStatementDueAmount(c,prevPeriod);
   const prevDue=getDueDateInfo(c,prevPeriod).shortLabel;
@@ -1161,13 +1334,15 @@ $('transactionForm').addEventListener('submit',e=>{
   date:$('date').value,card:$('card').value,amount:Number($('amount').value),
   mcc:$('mcc').value.trim(),channel:$('channel').value,type:$('type').value,
   description:$('description').value.trim(),linked:$('linked').value,
-  eligible:$('eligible').checked
+  eligible:$('eligible').checked,
+  deductPrevStatement:$('type').value==='refund' ? !!$('deductPrevStatement').checked : false
  };
  if(t.type!=='purchase')t.eligible=false;
  if(t.type==='purchase'&&$('isInstallment').checked)t.installment={months:Number($('installmentTerm').value)};
  tx.push(t);
  e.target.reset();
  $('date').value=today;$('eligible').checked=true;$('installmentTermWrap').style.display='none';
+ $('deductPrevStatement').checked=false;$('deductPrevWrap').style.display='none';
  save();
 });
 
@@ -1204,6 +1379,9 @@ $('editForm').addEventListener('submit',e=>{
 
 $('isInstallment').addEventListener('change',()=>{$('installmentTermWrap').style.display=$('isInstallment').checked?'block':'none'});
 $('type').addEventListener('change',()=>{
+ const isRefund=$('type').value==='refund';
+ $('deductPrevWrap').style.display=isRefund?'flex':'none';
+ if(!isRefund){$('deductPrevStatement').checked=false;}
  const purchase=$('type').value==='purchase';
  $('isInstallment').disabled=!purchase;
  if(!purchase){$('isInstallment').checked=false;$('installmentTermWrap').style.display='none';}
